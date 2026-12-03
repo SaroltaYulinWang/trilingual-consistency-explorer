@@ -564,34 +564,37 @@ export const aiDeclaration = {
       "id": "tools",
       "title": "AI Tools and Their Roles",
       "paragraphs": [
-        "I used ChatGPT and OpenAI Codex throughout this project. ChatGPT assisted with linguistic discussions, drafting and revising parts of the Learning Report, and critical reviews of the methodology and website. Codex helped develop data extraction and validation scripts, draft the Codebook, process AI-assisted annotations, implement the interactive website, and integrate approved research content and its corresponding Traditional Chinese version. The saved annotation logs identify `gpt-6.1-sol` as the model selected through Codex CLI. Exact model revisions for all earlier AI-assisted interactions were not consistently recorded, so I do not infer them.",
-        "After I completed the initial blind judgments, ChatGPT assisted with language editing and the post-unblinding qualitative analysis. I reviewed and accepted that analysis with its qualifications. Codex assisted with integrating the supplementary findings into the English and Traditional Chinese report. This assistance did not create or replace the initial human judgments."
+        "I used ChatGPT and Codex as research and development tools throughout this project. I used ChatGPT to explore linguistic questions, examine alternative interpretations, critically evaluate methodological choices, and assist with the drafting and revision of parts of the Learning Report.",
+        "I used Codex to translate my research requirements into technical implementations, including corpus extraction, data validation, initial Codebook drafting, annotation, website development and bilingual content integration. For AI-assisted annotation, I used `gpt-6.1-sol` through Codex CLI.",
+        "Throughout the process, I provided task-specific instructions, evaluated outputs against the research objectives, and refined my instructions when necessary. Decisions concerning the research scope, annotation criteria, methodological refinements and final website design were made under my direction.",
+        "After my initial blind judgments on a separate 30-record diagnostic sample, ChatGPT assisted with language editing and post-unblinding qualitative analysis, which I reviewed and accepted with its qualifications. This did not replace the initial judgments or independently validate the AI annotations. Only BR015 received an explicitly confirmed post-unblinding category reconsideration."
       ]
     },
     {
       "id": "verification",
-      "title": "My Contributions and Verification",
+      "title": "My Research Contributions",
       "paragraphs": [
-        "I determined the research topics and reviewed the analytical framework before approving the five categories, D1–D5 decision rules, and annotation protocol. I personally checked 50 randomly selected records, including their sources and English–Chinese and English–Hungarian correspondences. I also reviewed the Pilot classifications and approved five final decisions, four of which changed the original primary category. The original judgments and subsequent revisions were preserved separately.",
-        "The original annotation layer retains 450 AI-only records. A subsequent, separate diagnostic sample of 30 received my initial blind judgments and was compared with saved AI annotations after unblinding. This is not independent external validation of the 450 records. I accepted the later AI-assisted analysis with its unresolved questions; only BR015 received an explicitly confirmed post-unblinding category reconsideration in this extension. Original judgments, annotations and provenance flags remain unchanged."
+        "I formulated the research question, designed the trilingual comparative approach and refined the annotation framework through pilot testing. Drawing on my linguistic background in English, Chinese and Hungarian, I developed the final definitions of the five semantic categories and determined the criteria for distinguishing acceptable variation from potential semantic discrepancies.",
+        "I personally reviewed 50 trilingual corpus units and made five annotation decisions during the pilot review, four of which resulted in category changes. The remaining 450 units retain their AI-only annotation status.",
+        "I also directed the design and development of the website, evaluated its analytical functions and reviewed the presentation of the research findings."
       ]
     },
     {
       "id": "prompts",
-      "title": "Examples of Effective Prompts",
+      "title": "Effective Prompt Design",
       "paragraphs": [
         "One saved annotation instruction was:",
         "*“Evaluate EN–ZH and EN–HU separately, then apply D1–D5. Use exactly the five main categories. Routine grammar and conventional idioms do not automatically create variation.”*",
-        "This helped enforce a consistent decision procedure and reduce unsupported classifications based on surface differences.",
+        "I specified separate pairwise assessments and D1–D5 to distinguish pairwise evidence from triple-level categories and avoid treating routine surface differences as semantic variation.",
         "During website verification, I also directed Codex to reproduce a specific conflict between the legacy `group` parameter and the newer `phenomenonGroup` filter, then correct the inconsistent Heatmap display and add a regression test."
       ]
     },
     {
       "id": "learning",
-      "title": "An AI Error and What I Learned",
+      "title": "Critical Evaluation and Reflection",
       "paragraphs": [
-        "An independent audit of the Codex-built website identified a filtering bug: the selected records belonged to the Pragmatics group, but the Heatmap displayed labels from the Content group. I used the audit evidence to request a reproducible fix and subsequent testing. This demonstrated that a website can appear functional while displaying misleading analytical results.",
-        "The project taught me to treat AI as a tool for implementation and preliminary analysis, not as an independent authority on translation quality. My responsibility was to establish clear criteria, verify evidence, challenge unsupported interpretations, and document both the strengths and limitations of AI-assisted work."
+        "An independent audit identified a filtering bug: the selected records belonged to the Pragmatics group, but the Heatmap displayed labels from the Content group. I used the audit evidence to request a reproducible fix and subsequent testing. Checking the displayed labels against the selected records was essential to evaluating the analytical output.",
+        "I learned to set explicit criteria, question unsupported interpretations and verify outputs rather than accept a working interface as evidence of sound analysis. Technical checks establish procedural integrity, not independent human linguistic validation. I remain responsible for the research decisions and published interpretations."
       ]
     }
   ],
@@ -600,34 +603,37 @@ export const aiDeclaration = {
       "id": "tools",
       "title": "AI 工具及其角色",
       "paragraphs": [
-        "我在整個專題中使用了 ChatGPT 及 OpenAI Codex。ChatGPT 協助進行語言學討論、草擬及修訂學習報告的部分內容，以及對研究方法和網站作批判性審閱。Codex 協助開發資料抽取與驗證腳本、草擬 Codebook、處理 AI 輔助標註、建置互動網站，以及整合已批准的研究內容及其對應的繁體中文版本。保存的標註日誌顯示，透過 Codex CLI 選用的模型為 `gpt-6.1-sol`。較早期各次 AI 輔助互動的確切模型修訂版本未有一致記錄，因此我不作推定。",
-        "在我完成初始盲審判斷後，ChatGPT 協助語言編輯及揭盲後質性分析。我審閱並接受了該分析及其限定。Codex 協助將補充結果整合至英文及繁體中文報告。這些協助並未產生或取代初始人工判斷。"
+        "我在整個專題中使用 ChatGPT 及 Codex 作為研究與開發工具。我運用 ChatGPT 探討語言問題、考察不同解讀、批判性地評估方法選擇，並協助草擬及修訂學習報告的部分內容。",
+        "我運用 Codex 將研究要求轉化為技術實作，包括語料抽取、資料驗證、代碼本初稿撰寫、標註、網站開發及雙語內容整合。在 AI 輔助標註方面，我透過 Codex CLI 使用 `gpt-6.1-sol`。",
+        "在整個過程中，我按具體任務提供指令，根據研究目標評估輸出，並在有需要時調整指令。研究範圍、標註準則、方法修訂及網站最終設計的決定，均在我的主導下作出。",
+        "在我對另行抽取的 30 條診斷樣本完成初始盲審判斷後，ChatGPT 協助語言編輯及揭盲後質性分析；我審閱並接受了該分析及其限定。這些協助沒有取代初始判斷，亦不構成對 AI 標註的獨立驗證。只有 BR015 的揭盲後類別復議獲明確確認。"
       ]
     },
     {
       "id": "verification",
-      "title": "我的貢獻與核驗",
+      "title": "我的研究貢獻",
       "paragraphs": [
-        "我確定了研究題目，並在批准五個類別、D1–D5 判定規則及標註協議前審閱了分析框架。我親自核查了 50 條隨機抽選的記錄，包括其來源，以及英語—中文和英語—匈牙利語的對應關係。我亦複核了 Pilot 分類，並批准五項最終決定，其中四項更改了原有主要類別。原始判斷與其後修訂分開保存。",
-        "原始標註層保留 450 條僅 AI 標註記錄。其後另抽取 30 條診斷樣本，由我先作初始盲審判斷，再於揭盲後對照保存的 AI 標註。這不是對全部 450 條的獨立外部驗證。我接受了後續 AI 輔助分析及其中未解決的問題；本擴展只有 BR015 的揭盲後類別復議獲明確確認。原始判斷、標註及來源標誌均保持不變。"
+        "我提出研究問題，設計三語比較方法，並透過先導測試完善標註框架。我運用英語、中文及匈牙利語的語言背景，制定五個語義類別的最終定義，並確立區分可接受變化與潛在語義差異的準則。",
+        "我親自複核了 50 個三語語料單位，並在先導複核中作出五項標註決定，其中四項更改了類別。其餘 450 個單位保留僅 AI 標註的狀態。",
+        "我亦主導網站的設計與開發，評估其分析功能，並審閱研究結果的呈現方式。"
       ]
     },
     {
       "id": "prompts",
-      "title": "有效提示語示例",
+      "title": "有效的提示語設計",
       "paragraphs": [
         "一項已保存的標註指令是：",
         "*“Evaluate EN–ZH and EN–HU separately, then apply D1–D5. Use exactly the five main categories. Routine grammar and conventional idioms do not automatically create variation.”*",
-        "這有助於貫徹一致的判定程序，並減少僅憑表面差異而作出、缺乏支持的分類。",
+        "我要求分別評估兩組雙語對應，並依循 D1–D5，以區分雙語證據與三語組合的類別，避免把例行的表面差異當作語義變化。",
         "在網站核驗期間，我亦指示 Codex 重現舊版 `group` 參數與較新的 `phenomenonGroup` 篩選器之間的一項具體衝突，再修正不一致的 Heatmap 顯示，並加入回歸測試。"
       ]
     },
     {
       "id": "learning",
-      "title": "一項 AI 錯誤與我的反思",
+      "title": "批判性評估與反思",
       "paragraphs": [
-        "對 Codex 建置的網站進行的獨立審核發現了一項篩選錯誤：選中的記錄屬於語用（Pragmatics）組，但 Heatmap 卻顯示內容（Content）組的標籤。我根據審核證據，要求提供可重現的修復及後續測試。這顯示網站即使看似正常運作，仍可能呈現具誤導性的分析結果。",
-        "這個專題讓我學會把 AI 視為實作及初步分析的工具，而非翻譯品質的獨立權威。我的責任是訂立清晰準則、核驗證據、質疑缺乏支持的解讀，並記錄 AI 輔助工作的優點與限制。"
+        "一次獨立審核發現了篩選錯誤：選中的記錄屬於語用（Pragmatics）組，但 Heatmap 卻顯示內容（Content）組的標籤。我根據審核證據，要求提供可重現的修復及後續測試。對照顯示標籤與選中記錄，是評估分析輸出的關鍵。",
+        "我學會訂立明確準則、質疑缺乏支持的解讀，並核驗輸出，而非把介面正常運作視為分析可靠的證據。技術檢查確立的是程序完整性，並非獨立的人工語言學驗證。我仍須為研究決定及公布的解讀負責。"
       ]
     }
   ]

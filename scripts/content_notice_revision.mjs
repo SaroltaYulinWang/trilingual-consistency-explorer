@@ -1,3 +1,4 @@
+import {observatoryPredecessor} from './observatory_design_revision.mjs';
 /** Reversible display-only authorization; never alters a historical approval record. */
 import fs from 'node:fs/promises';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -11,7 +12,7 @@ export async function verifyContentNoticeRevision(root=process.cwd()) {
  for(const [name,h]of Object.entries(m.inputs))assert.equal(sha(await fs.readFile(path.join(root,name))),h,name+' authorized notice input');
  const predecessors={},currentHashes={};
  for(const [name,item]of Object.entries(m.files)) {
-  let text=await fs.readFile(path.join(root,name),'utf8');currentHashes[name]=sha(text);assert.equal(currentHashes[name],item.current_sha256,name+' approved notice layer');
+  let text=(await observatoryPredecessor(name,await fs.readFile(path.join(root,name)),root)).toString();currentHashes[name]=sha(text);assert.equal(currentHashes[name],item.current_sha256,name+' approved notice layer');
   if(name==='web/data/corpus.json') {
    const data=JSON.parse(text);assert.equal(data.records.length,500);
    for(const r of data.records) {

@@ -1,6 +1,7 @@
 /** Reversible final report/disclosure integration; prior approvals are retained. */
 import fs from 'node:fs/promises';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
 import {verifyContentNoticeRevision} from './content_notice_revision.mjs';
+import {aiDeclarationV3Predecessor} from './ai_declaration_v3_revision.mjs';
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 export async function verifyFinalResearchIntegration(root=process.cwd()) {
  const display=await verifyContentNoticeRevision(root);
@@ -16,9 +17,10 @@ export async function verifyFinalResearchIntegration(root=process.cwd()) {
  assert.deepEqual(revision.protected_facts.matrix,[[4,0,0,1,1],[3,0,0,1,2],[0,0,0,1,5],[4,0,0,0,2],[3,0,1,1,1]]);
  const predecessors={},currentHashes={};
  for(const [name,entry]of Object.entries(revision.files)) {
-  let text=display.predecessors[name]??await fs.readFile(path.join(root,name),'utf8');const currentHash=display.currentHashes[name]??sha(text);
+  const currentText=display.predecessors[name]??await fs.readFile(path.join(root,name),'utf8');const currentHash=display.currentHashes[name]??sha(currentText);
+  let text=name==='web/content.js'?(await aiDeclarationV3Predecessor(Buffer.from(currentText),root)).toString():currentText;
   if(name===amendment.file) {
-   assert.equal(currentHash,amendment.current_sha256,name+' authorized editorial amendment');
+   assert.equal(sha(text),amendment.current_sha256,name+' authorized editorial amendment');
    for(const c of [...amendment.changes].reverse()) {
     assert.ok(c.before!==c.after&&!c.before.includes('\n')&&!c.after.includes('\n'));
     assert.equal(text.split(c.after).length-1,1,name+' unique editorial line');text=text.replace(c.after,c.before);
